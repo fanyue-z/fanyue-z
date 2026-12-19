@@ -53,17 +53,17 @@ jobs:
           echo "Month ${month} (Asia/Shanghai) -> ${season}"
 
           sed -i -E \
-            -e "s#\./assets/seasons/(spring|summer|autumn|winter)\.svg#./assets/seasons/${season}.svg#g" \
-            -e "s#\./assets/parts/almanac-(spring|summer|autumn|winter)\.svg#./assets/parts/almanac-${season}.svg#g" \
-            -e "s#\./assets/parts/colophon-(spring|summer|autumn|winter)\.svg#./assets/parts/colophon-${season}.svg#g" \
+            -e "s#\./assets/art/cover-(spring|summer|autumn|winter)\.svg#./assets/art/cover-${season}.svg#g" \
+            -e "s#\./assets/art/almanac-(spring|summer|autumn|winter)\.svg#./assets/art/almanac-${season}.svg#g" \
+            -e "s#\./assets/art/colophon-(spring|summer|autumn|winter)\.svg#./assets/art/colophon-${season}.svg#g" \
             -e "s#\./assets/snakes/snake-(spring|summer|autumn|winter)\.svg#./assets/snakes/snake-${season}.svg#g" \
             README.md
 
           for path in \
-            "assets/seasons/${season}.svg" \
-            "assets/parts/almanac-${season}.svg" \
+            "assets/art/cover-${season}.svg" \
+            "assets/art/almanac-${season}.svg" \
             "assets/snakes/snake-${season}.svg" \
-            "assets/parts/colophon-${season}.svg"; do
+            "assets/art/colophon-${season}.svg"; do
             grep -qF "./${path}" README.md || { echo "::error::Missing ./${path} in README.md"; exit 1; }
           done
 
