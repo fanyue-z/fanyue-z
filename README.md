@@ -1,15 +1,17 @@
-<div align="center">
+<p align="center">
   <a href="https://github.com/fanyue-zeng">
-    <img src="./assets/seasons/winter.svg" alt="翻阅的ID · 四时封面" width="100%" />
+    <img src="./assets/seasons/winter.svg" alt="FANYUE ZENG · 翻阅的ID" width="100%" />
   </a>
-</div>
-
-<br/>
+</p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/fanyue-zeng/fanyue-zeng/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/fanyue-zeng/fanyue-zeng/output/github-contribution-grid-snake.svg" />
-    <img src="https://raw.githubusercontent.com/fanyue-zeng/fanyue-zeng/output/github-contribution-grid-snake-dark.svg" alt="GitHub 贡献贪吃蛇（动态）" width="100%" />
-  </picture>
+  <img src="./assets/parts/almanac-winter.svg" alt="四时行签 · 春夏秋冬" width="100%" />
+</p>
+
+<p align="center">
+  <img src="./assets/snakes/snake-winter.svg" alt="贡献蛇 · 四季" width="100%" />
+</p>
+
+<p align="center">
+  <img src="./assets/parts/colophon-winter.svg" alt="落款 · 当季题词" width="100%" />
 </p>

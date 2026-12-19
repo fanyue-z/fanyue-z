@@ -1,0 +1,79 @@
+name: Seasonal Profile
+
+on:
+  schedule:
+    - cron: "10 16 * * *"   # 00:10 Asia/Shanghai, every day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: seasonal-profile
+  cancel-in-progress: true
+
+jobs:
+  update-season:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Generate the contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: dist/raw.svg
+
+      - name: Build seasonal snake cards
+        shell: bash
+        run: |
+          set -euo pipefail
+          for season in spring summer autumn winter; do
+            cp dist/raw.svg "dist/github-contribution-grid-snake-${season}.svg"
+          done
+          python3 .github/scripts/theme_snakes.py dist
+          mkdir -p assets/snakes
+          for season in spring summer autumn winter; do
+            cp "dist/github-contribution-grid-snake-${season}.svg" "assets/snakes/snake-${season}.svg"
+          done
+
+      - name: Point README at the current season
+        shell: bash
+        run: |
+          set -euo pipefail
+          month=$(TZ=Asia/Shanghai date +%-m)
+          case "$month" in
+            3|4|5) season=spring ;;
+            6|7|8) season=summer ;;
+            9|10|11) season=autumn ;;
+            *) season=winter ;;
+          esac
+          echo "Month ${month} (Asia/Shanghai) -> ${season}"
+
+          sed -i -E \
+            -e "s#\./assets/seasons/(spring|summer|autumn|winter)\.svg#./assets/seasons/${season}.svg#g" \
+            -e "s#\./assets/parts/almanac-(spring|summer|autumn|winter)\.svg#./assets/parts/almanac-${season}.svg#g" \
+            -e "s#\./assets/parts/colophon-(spring|summer|autumn|winter)\.svg#./assets/parts/colophon-${season}.svg#g" \
+            -e "s#\./assets/snakes/snake-(spring|summer|autumn|winter)\.svg#./assets/snakes/snake-${season}.svg#g" \
+            README.md
+
+          for path in \
+            "assets/seasons/${season}.svg" \
+            "assets/parts/almanac-${season}.svg" \
+            "assets/snakes/snake-${season}.svg" \
+            "assets/parts/colophon-${season}.svg"; do
+            grep -qF "./${path}" README.md || { echo "::error::Missing ./${path} in README.md"; exit 1; }
+          done
+
+          if git diff --quiet -- README.md assets/snakes; then
+            echo "Profile already uses the ${season} set; nothing to commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/snakes
+          git commit -m "Refresh ${season} profile assets"
+          git push
