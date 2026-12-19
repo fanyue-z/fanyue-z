@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/snakes/snake-winter.svg" alt="贡献蛇 · 四季" width="100%" />
+  <img src="./assets/snakes/snake-winter.svg?v=2" alt="贡献蛇 · 四季" width="100%" />
 </p>
 
 <p align="center">
