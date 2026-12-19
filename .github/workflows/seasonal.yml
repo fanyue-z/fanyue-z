@@ -2,7 +2,7 @@ name: Seasonal Profile
 
 on:
   schedule:
-    - cron: "10 16 * * *"   # 00:10 Asia/Shanghai, every day
+    - cron: "10 * * * *"   # every hour at :10 Asia/Shanghai
   workflow_dispatch:
 
 permissions:
@@ -39,7 +39,7 @@ jobs:
             cp "dist/github-contribution-grid-snake-${season}.svg" "assets/snakes/snake-${season}.svg"
           done
 
-      - name: Point README at the current season
+      - name: Point README at the current season and time of day
         shell: bash
         run: |
           set -euo pipefail
@@ -52,14 +52,27 @@ jobs:
           esac
           echo "Month ${month} (Asia/Shanghai) -> ${season}"
 
+          hour=$(TZ=Asia/Shanghai date +%-H)
+          case "$hour" in
+            5|6|7|8) greeting=dawn ;;
+            9|10|11) greeting=forenoon ;;
+            12|13) greeting=noon ;;
+            14|15|16|17) greeting=afternoon ;;
+            18|19|20|21|22) greeting=evening ;;
+            *) greeting=late ;;
+          esac
+          echo "Hour ${hour} (Asia/Shanghai) -> ${greeting} greeting"
+
           sed -i -E \
             -e "s#\./assets/art/cover-(spring|summer|autumn|winter)\.svg#./assets/art/cover-${season}.svg#g" \
             -e "s#\./assets/art/almanac-(spring|summer|autumn|winter)\.svg#./assets/art/almanac-${season}.svg#g" \
             -e "s#\./assets/art/colophon-(spring|summer|autumn|winter)\.svg#./assets/art/colophon-${season}.svg#g" \
             -e "s#\./assets/snakes/snake-(spring|summer|autumn|winter)\.svg#./assets/snakes/snake-${season}.svg#g" \
+            -e "s#\./assets/greeting/greeting-(spring|summer|autumn|winter)-(dawn|forenoon|noon|afternoon|evening|late)\.svg#./assets/greeting/greeting-${season}-${greeting}.svg#g" \
             README.md
 
           for path in \
+            "assets/greeting/greeting-${season}-${greeting}.svg" \
             "assets/art/cover-${season}.svg" \
             "assets/art/almanac-${season}.svg" \
             "assets/snakes/snake-${season}.svg" \
@@ -68,12 +81,12 @@ jobs:
           done
 
           if git diff --quiet -- README.md assets/snakes; then
-            echo "Profile already uses the ${season} set; nothing to commit."
+            echo "Profile already uses the ${season} set and ${greeting} greeting; nothing to commit."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md assets/snakes
-          git commit -m "Refresh ${season} profile assets"
+          git commit -m "Refresh ${season} profile assets (${greeting} greeting)"
           git push
