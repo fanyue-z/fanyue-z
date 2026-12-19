@@ -115,6 +115,10 @@ def recolor(svg: str, theme: dict) -> str:
         new,
         count=1,
     )
+    # snk also draws a full-width progress bar (.u) below the contribution grid.
+    # It is not part of the seasonal dot/snake palette, so hide it in our cards.
+    if "</style>" in new and ".u{display:none}" not in new:
+        new = new.replace("</style>", ".u{display:none}</style>", 1)
     return new
 
 
