@@ -1,0 +1,37 @@
+name: Gitee Profile Sync
+
+on:
+  schedule:
+    - cron: "20 * * * *"   # hourly at :20 Asia/Shanghai
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gitee-profile-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout automation
+        uses: actions/checkout@v4
+
+      - name: Clone the Gitee profile repository
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$GITEE_TOKEN"
+          git clone --quiet "https://fanyue-z:${GITEE_TOKEN}@gitee.com/fanyue-z/fanyue-z.git" "$RUNNER_TEMP/gitee-profile"
+          git -C "$RUNNER_TEMP/gitee-profile" remote set-url origin "https://gitee.com/fanyue-z/fanyue-z.git"
+
+      - name: Refresh the seasonal Gitee profile
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          GITEE_REPO_DIR: ${{ runner.temp }}/gitee-profile
+          GITEE_LOG_FILE: ${{ runner.temp }}/gitee-sync.log
+        run: python3 .github/scripts/gitee_sync.py
