@@ -285,6 +285,7 @@ def build_readme(season: str, slot: str, total: int) -> str:
 <p align="center">
   <img src="{RAW_BASE}/assets/parts/colophon-{s}.svg" alt="落款 · {t["name"]}" width="100%" />
 </p>
+<!-- 此页的四季题签、时语签、Gitee 贡献蛇与落款由 GitHub Actions 按北京时间自动同步。 -->
 '''
 
 
