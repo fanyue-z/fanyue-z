@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/fanyue-zeng">
+  <a href="https://github.com/fanyue-z">
     <img src="./assets/art/cover-winter.svg" alt="FANYUE ZENG · 翻阅的ID" width="100%" />
   </a>
 </p>
