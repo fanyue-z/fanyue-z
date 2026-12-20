@@ -265,7 +265,7 @@ def build_readme(season: str, slot: str, total: int) -> str:
     t = SEASONS[season]
     s = season
     return f'''<div align="center">
-  <img src="{RAW_BASE}/assets/cover/{s}.svg" alt="FANYUE ZENG · 翻阅的ID — {t["name"]}" width="100%" />
+  <img src="{RAW_BASE}/assets/cover/{s}.svg" alt="FANYUE · 山水岁时 — {t["name"]}" width="100%" />
 </div>
 
 <br/>
