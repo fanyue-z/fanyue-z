@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/greeting/greeting-winter-afternoon.svg" alt="时语签 · Time Greeting" width="100%" />
+  <img src="./assets/greeting/greeting-winter-late.svg" alt="时语签 · Time Greeting" width="100%" />
 </p>
 
 <p align="center">
